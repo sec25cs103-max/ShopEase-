@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEase - Online Shopping</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a class="logo" href="index.html">ShopEase</a>
+  <input id="searchInput" type="search" placeholder="Search products..." oninput="renderProducts()">
+  <nav>
+    <a href="#products">Products</a>
+    <a href="#seller">Sell</a>
+    <a href="#orders">Orders</a>
+    <a href="#wishlist">Wishlist (<span id="wishCount">0</span>)</a>
+    <a href="#cart">Cart (<span id="cartCount">0</span>)</a>
+    <a href="login.html" id="accountLink">Login</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <p class="tagline">WELCOME TO SHOPEASE</p>
+    <h1>Shopping made<br><span>simple and easy.</span></h1>
+    <p>Discover products, enjoy easy shopping and track your orders.</p>
+    <a href="#products" class="primary-btn">Shop Now</a>
+  </div>
+  <div class="hero-art">🛍️</div>
+</section>
+
+<main class="container">
+  <section id="products">
+    <div class="section-heading">
+      <div>
+        <p class="tagline">OUR COLLECTION</p>
+        <h2>Featured Products</h2>
+      </div>
+      <select id="categoryFilter" onchange="renderProducts()">
+        <option value="all">All Categories</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Fashion">Fashion</option>
+        <option value="Accessories">Accessories</option>
+      </select>
+    </div>
+    <div id="productGrid" class="product-grid"></div>
+  </section>
+
+  <section id="productDetails" class="panel hidden">
+    <button class="close-btn" onclick="closeDetails()">✕</button>
+    <div id="detailsContent"></div>
+  </section>
+
+  <section id="wishlist" class="panel">
+    <p class="tagline">YOUR FAVOURITES</p>
+    <h2>My Wishlist ❤️</h2>
+    <div id="wishlistItems" class="product-grid"></div>
+  </section>
+
+  <section id="cart" class="panel">
+    <p class="tagline">READY TO CHECK OUT?</p>
+    <h2>Shopping Cart 🛒</h2>
+    <div id="cartItems"></div>
+    <div class="cart-footer">
+      <h3>Total: ₹<span id="cartTotal">0</span></h3>
+      <button class="primary-btn" onclick="placeOrder()">Place Order</button>
+    </div>
+  </section>
+
+  <section id="orders" class="panel">
+    <p class="tagline">YOUR PURCHASES</p>
+    <h2>My Orders 📦</h2>
+    <div id="orderList"></div>
+  </section>
+
+  <section id="tracking" class="panel hidden">
+    <button class="close-btn" onclick="closeTracking()">✕</button>
+    <p class="tagline">ORDER DELIVERY</p>
+    <h2>Track Your Order 🚚</h2>
+    <div id="trackingContent"></div>
+  </section>
+
+  <section id="seller" class="panel">
+    <p class="tagline">SELL ON SHOPEASE</p>
+    <h2>Post Your Product</h2>
+    <p class="muted">Upload a product photo and share it with shoppers.</p>
+
+    <form id="productForm" class="seller-form">
+      <label>Product Name</label>
+      <input id="sellerName" type="text" placeholder="Enter product name" required>
+
+      <label>Price (₹)</label>
+      <input id="sellerPrice" type="number" min="1" placeholder="Enter price" required>
+
+      <label>Category</label>
+      <select id="sellerCategory" required>
+        <option value="Electronics">Electronics</option>
+        <option value="Fashion">Fashion</option>
+        <option value="Accessories">Accessories</option>
+      </select>
+
+      <label>Description</label>
+      <textarea id="sellerDescription" placeholder="Describe your product" required></textarea>
+
+      <label>Product Image</label>
+      <input id="sellerImage" type="file" accept="image/*" required>
+
+      <button class="primary-btn" type="submit">Post Product</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <h2>ShopEase</h2>
+  <p>Simple shopping. Happy customers.</p>
+  <p>© 2026 ShopEase. Demo project.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
